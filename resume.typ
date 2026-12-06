@@ -1,7 +1,7 @@
 // Build: typst compile --font-path assets/fonts resume.typ
 // Watch: typst watch --font-path assets/fonts resume.typ
 #set document(title: "Zejie Guo — Software Engineer", author: "Zejie Guo")
-#set page(paper: "a4", margin: (x: 19mm, y: 16mm))
+#set page(paper: "a4", margin: (x: 19mm, y: 13mm))
 #set text(font: "Poppins", size: 10.25pt, fill: rgb("#222222"), lang: "en")
 #set par(leading: 7pt, spacing: 8.5pt, linebreaks: "optimized")
 #set list(marker: [•], indent: 0pt, body-indent: 7pt, spacing: 11.5pt)
@@ -48,11 +48,11 @@
       text(size: 13pt, bottom-edge: "descender")[Software Engineer],
       10pt,
       [
-        #contact("assets/email.png", link("mailto:zoe27gzj@gmail.com")[zoe27gzj\@gmail.com])
+        #contact("assets/email.svg", link("mailto:zoe27gzj@gmail.com")[zoe27gzj\@gmail.com])
         #h(12pt)
-        #contact("assets/location.png", [Zurich, Switzerland], height: 9pt)
+        #contact("assets/location.svg", [Zurich, Switzerland], height: 9pt)
         #h(12pt)
-        #contact("assets/github.png", underlinked("https://github.com/ZejieGuo?tab=repositories")[GitHub])
+        #contact("assets/github.svg", underlinked("https://github.com/ZejieGuo?tab=repositories")[GitHub])
       ],
     ),
   ),
@@ -61,28 +61,36 @@
     height: portrait-size,
     radius: portrait-size / 2,
     clip: true,
-    image("assets/portrait-bw.png", width: 100%, height: 100%, fit: "cover", alt: "Portrait of Zejie Guo"),
+    place(
+      top + center,
+      image(
+        "assets/portrait-bw.png",
+        width: portrait-size,
+        height: portrait-size * 1402 / 1122,
+        alt: "Portrait of Zejie Guo",
+      ),
+    ),
   ),
 )
 
 = Work Experience
 #block(above: 0pt, below: 0pt)[#medium[AVIAN] · Zurich, Switzerland]
 #role([Junior Software Engineer], [Oct 2025 – Jan 2027], above: 8pt)
-- Owned #semi[Smart Filter] from concept to production, integrating AI into the alarm workflow to suppress alerts from routine activities such as forklift operation and welding, reducing false alarms by #semi[90%] and helping customers focus on potential fire hazards.
+- #medium[Computer vision and AI.] Owned #semi[Smart Filter] from concept to production, cutting false alarms by #semi[90%] with an AI workflow that suppressed routine heat alerts from forklift operation and welding. Built a pipeline to collect and annotate alarm data and used the dataset to iteratively improve the filter’s performance.
 
 - #medium[Edge deployments.] Independently rolled out multiple software features to #metric[800+ IoT edge devices].
 
 - #medium[Multi-sensor data fusion.] Detected edges in RGB images and projected them onto thermal images to make object boundaries easier to distinguish.
 
-- #medium[#underlinked("https://www.avian-iot.com/en/fire-watch")[Fire Watch].] Built a public map of #semi[3,500+ industrial fire incidents] and automated web report collection and map updates using Neon (PostgreSQL).
+- #medium[#underlinked("https://www.avian-iot.com/en/fire-watch")[Fire Watch].] Built a public map of #semi[3,500+ industrial fire incidents] and automated web report collection and map updates using PostgreSQL.
 
 - #medium[AI video editing.] Designed a reusable AI editing workflow with FFmpeg and Remotion to turn thermal alarm footage into branded videos for the team.
 
 #role([Software Engineer Intern], [Mar 2025 – Oct 2025])
 
-- #medium[Motion detection.] Designed a real-time thermal motion detection algorithm that achieved #metric[95% accuracy] on industrial data.
+- #medium[On-device motion detection.] Designed a real-time thermal motion filter that runs directly on industrial camera hardware and achieved #metric[95% accuracy] on an industrial dataset.
 
-- #medium[Camera calibration.] Estimated RGB and thermal camera intrinsics and extrinsics with #metric[\<0.2 px reprojection error].
+- #medium[Camera calibration.] Independently carried out bi-spectrum camera calibration, from researching the method and building the calibration board to estimating intrinsics and extrinsics with a reprojection error below #metric[0.2 px].
 
 - #medium[Predictive maintenance.] Developed an algorithm to flag sustained deviations from historical temperature patterns.
 
@@ -93,7 +101,7 @@
     below: 6.5pt,
     par(hanging-indent: 12pt)[#medium(label) · #tools],
   )
-  skill([Programming], [Python, C++])
+  skill([Programming], [Python, C++, SQL])
   skill([AI and computer vision], [Workflow automation, RAG, fine-tuning, object tracking, OpenCV, PyTorch, TensorFlow, scikit-learn])
   skill([Infrastructure], [AWS, Docker, Linux, Git, CI/CD, IaC])
   skill([Engineering], [Modular design, unit and integration testing, performance optimization])
